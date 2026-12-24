@@ -60,6 +60,8 @@ from ..models import (
     LAYER_KIND_LABELS,
     LAYER_PARAM_LABELS,
     LFO_SHAPE_LABELS,
+    GaugeBlendKind,
+    GaugeStyleKind,
     LayerBlend,
     LayerConfig,
     LayerKind,
@@ -954,7 +956,7 @@ class LayerInspector(QWidget):
         from ..widgets import parse_palette
 
         layer.name = self.name_edit.text() or layer.name
-        layer.kind = self.kind_combo.currentData()
+        layer.kind = LayerKind(self.kind_combo.currentData())
         layer.color = self.color_btn.color()
         layer.color2 = self.color2_btn.color()
         layer.bg_color = self.bg_btn.color()
@@ -976,8 +978,8 @@ class LayerInspector(QWidget):
         layer.spacing = self.spacing_spin.value()
         layer.repeating = self.repeating_check.isChecked()
         layer.gradient = self.gradient_check.isChecked()
-        layer.style = self.style_combo.currentData()
-        layer.gauge_blend = self.gauge_blend_combo.currentData()
+        layer.style = GaugeStyleKind(self.style_combo.currentData())
+        layer.gauge_blend = GaugeBlendKind(self.gauge_blend_combo.currentData())
         layer.stops = self.stops_editor.stops()
         layer.empty_at = self.empty_spin.value()
         layer.full_at = self.full_spin.value()
@@ -987,7 +989,7 @@ class LayerInspector(QWidget):
         layer.width = self.width_spin.value()
         layer.stride = self.stride_spin.value()
         layer.continuous = self.continuous_check.isChecked()
-        layer.blend = self.blend_combo.currentData()
+        layer.blend = LayerBlend(self.blend_combo.currentData())
         layer.opacity = self.opacity_spin.value()
 
         if self.always_check.isChecked():
